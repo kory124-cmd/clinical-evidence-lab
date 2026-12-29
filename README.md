@@ -1,60 +1,44 @@
 # Clinical Evidence Lab
 
-> **간호·임상 근거합성 연구를 위한 2계층 AI 근거 검증 하네스 (ChatGPT Edu 프로젝트 + 표준 마크다운 스킬 팩)**  
-> 환각·과잉해석·방법론 표류를 차단하는 **공통 코어(규칙·프로토콜·적대적 거부권)**와 **주제별 도메인 팩(`domain_profile.md`)**을 분리해, ChatGPT Edu 프로젝트는 물론 표준 마크다운 스킬을 지원하는 다양한 AI 환경에서도 재현 가능하게 사용할 수 있도록 설계했습니다.
+간호·보건 분야에서 문헌고찰을 할 때, **보고서에 쓰려는 문장이 논문이나 진료지침으로 뒷받침되는지** 점검하는 ChatGPT 프로젝트입니다. 확인이 필요한 출처와 해석을 표시하고 수정 문장을 제안합니다. 연구자가 원문을 대조하고 최종 문장을 확정합니다.
 
-![Clinical Evidence Lab 작동 구조도](docs/architecture.png)
+## 검토 예시
 
----
+이명 관리 앱 범위문헌고찰의 가상 자료입니다. 증상 기록 기능이 있는 앱을 다룬 연구 7편 중 6편이 이명 불편 점수의 통계적으로 유의한 감소를 보고했다고 가정합니다.
 
-## 핵심 특징
+| 처음 쓴 문장 | 검토 후 문장 예시 |
+|---|---|
+| 증상 기록 기능이 이명을 개선하는 효과가 입증되었다. | 증상 기록 기능이 있는 앱을 다룬 7편 중 6편이 이명 불편 점수의 유의한 감소를 보고했다. 기능 자체의 효과를 판단하려면 그 기능을 따로 평가한 근거가 필요하다. |
+| 나머지 3편의 앱에는 알림 기능이 없었다. | 알림 기능은 해당 3편에서 미보고로 기록했다. |
 
-1. **2계층 구조 (코어 수정 0줄 확장)**: 공통 검증 규칙(`Instructions` + `K1~K3`)과 질환·주제별 자료(`domain_profile.md`)를 분리해, 주제 파일 1개만 교체하면 다른 간호·임상 연구로 즉시 확장할 수 있습니다.
-2. **결정론적 검증 게이트 (`[HOLD]` 거부권)**: 6축 근거 적합성 감사 → 보편 임상(`D1–D5`) vs 현지 맥락(`D6`) 분리 → 4역할 가상 위원회(PI · 임상간호 · 방법론/통계 · **적대적 감사관**)를 거쳐 미확인 출처·분모 오류·`미보고→0` 치환·MCID 누락·인과 비약을 자동 차단합니다.
-3. **국제 공식 표준 정렬**: JBI Scoping Review, PRISMA-ScR / PRISMA 2020 / PRISMA-S, OSF / PROSPERO, GRADE / EtD, NICE ESF, WHO mERA, APA App Evaluation, STROBE, MIAME / MINSEQE, DOME / TRIPOD+AI, **2025 RAISE · ICMJE 6대 AI 투명성 공시**를 통합합니다.
-4. **보안·윤리 가드레일**: 개인식별정보(PII) 기록 금지, 대학 도서관 유료 구독 원문 PDF의 무단 업로드·스크래핑 금지, 인간 연구자 원문 대조 최종 주권을 강제합니다.
+[이명 앱과 당뇨병 앱 시연 프롬프트](chatgpt-edu-pack/02_before_after_test_prompts.md)
 
----
+## ChatGPT Edu에서 시작하기
 
-## 저장소 구성
+1. ChatGPT Edu에서 **새 프로젝트**를 만듭니다.
+2. [설정 가이드](chatgpt-edu-pack/01_project_instructions.md)의 복사용 블록을 **프로젝트 지침**에 붙여넣습니다.
+3. [업로드할 파일 3개](chatgpt-edu-pack/knowledge_files/)에서 `K1`, `K2`, `K3`를 프로젝트에 추가합니다.
+4. 프로젝트 안의 새 채팅에서 [시연 2](chatgpt-edu-pack/02_before_after_test_prompts.md)를 실행합니다. 기능 자체의 효과와 점수 변화를 구분하고 알림 기능을 `미보고`로 남기는지 확인합니다.
 
-```text
-clinical-evidence-lab/
-├── README.md                              # 프로젝트 개요 및 3분 시작 가이드
-├── LICENSE                                # MIT License
-├── CITATION.cff                           # 학술 인용 메타데이터 (GitHub / Zenodo DOI 연동용)
-├── docs/
-│   ├── architecture.png                   # 비전공자용 2계층 작동 구조도
-│   └── glossary.md                        # 핵심 연구·임상·AI 용어 27개 해설 도표
-├── chatgpt-edu-pack/                      # [메인] ChatGPT Edu 프로젝트(Projects) 즉시 이식 패키지
-│   ├── 01_project_instructions.md         # 프로젝트 지침 (2,160자, 복붙용)
-│   ├── 02_before_after_test_prompts.md    # 동일 모델 Before vs After 비교 시연 프롬프트 3종
-│   └── knowledge_files/
-│       ├── K1_review_and_cpg_protocols.md # 문헌고찰 · 진료지침 격차 · Dry-Lab 규격
-│       ├── K2_audit_council_and_logging.md# 6축 감사 · 4역할 위원회 · AI 6대 공시 절차
-│       └── K3_templates_and_dryrun_example.md # 표준 출력 템플릿 5종 + 타 주제 예시
-├── universal-skills/                      # 도구 중립 표준 마크다운 규칙(AGENTS.md) 및 스킬 7종
-└── examples/
-    └── diabetes-self-management-dryrun/   # 코어 0줄 수정 일반화 검증 예시 (제2형 당뇨병 관리 앱)
-```
+내 주제로 시작하려면 “**[연구 주제]의 주제 프로필을 만들어 줘. 확인하지 못한 출처와 수치를 표시해 줘**”라고 입력하세요. 주제 프로필(`domain_profile.md`)에는 연구 대상, 선정 기준, 기준 진료지침, 결과 측정도구를 기록합니다. [제2형 당뇨병 주제 프로필 예시](examples/diabetes-self-management-dryrun/domain_profile.md)
 
----
+## 검토가 진행되는 방식
 
-## 3분 시작 가이드
+**공통 검토 규칙**은 출처와 주장 범위를 확인하는 절차를 정합니다. **주제 프로필**은 그 절차에 사용할 연구 질문과 임상 자료를 제공합니다. 출처가 확인되지 않았거나 결론이 자료보다 강하면 AI에 `[HOLD]`를 표시하고 확인할 자료와 수정 조건을 제시하도록 지시합니다.
 
-### A. ChatGPT Edu 프로젝트(Projects)에서 쓰기 (권장)
-1. ChatGPT Edu 좌측 사이드바에서 **`프로젝트(Projects)` → `새 프로젝트`** 생성 (예: `Clinical Evidence Lab`, 프로젝트 전용 메모리 권장).
-2. **`지침(Instructions)`**에 [`chatgpt-edu-pack/01_project_instructions.md`](chatgpt-edu-pack/01_project_instructions.md)의 지침 블록을 붙여넣습니다.
-3. **`파일(Files)` 또는 `소스 폴더`**에 [`chatgpt-edu-pack/knowledge_files/`](chatgpt-edu-pack/knowledge_files/)의 `K1`, `K2`, `K3` 파일 3개를 업로드합니다.
-4. 새 채팅을 열어 *"새 연구 주제의 도메인 팩(`domain_profile.md`)을 초기화해 줘"*라고 입력하거나 [`02_before_after_test_prompts.md`](chatgpt-edu-pack/02_before_after_test_prompts.md)로 동일 모델 Before/After 차이를 검증합니다.
+![공통 규칙, 주제 프로필, 연구 초안이 검토에 들어가고 연구자가 원문을 확인하는 과정](docs/architecture.png)
 
-### B. 표준 마크다운 스킬(`universal-skills/`)로 확장하기
-- `universal-skills/rules/AGENTS.md`와 `universal-skills/skills/`(7종 + 템플릿 5종)는 특정 플랫폼에 종속되지 않는 표준 마크다운 규격으로 작성되어 있어, 에이전트형 AI 도구나 팀 연구 저장소에서도 그대로 재사용할 수 있습니다.
+다른 AI 도구에서 쓰는 경우, 해당 환경이 지침 파일과 작업별 마크다운을 어떻게 읽는지 확인한 뒤 필요한 파일을 적용하세요. [공통 규칙과 작업별 스킬](universal-skills/)
 
----
+## 더 읽기
 
-## 용어 해설 & 인용
-- 처음 보는 연구·임상·AI 용어(`STROBE`, `MIAME/MINSEQE`, `DOME`, `TRIPOD+AI`, `MCID`, `GRADE/EtD`, `2025 RAISE` 등)는 [`docs/glossary.md`](docs/glossary.md) 도표를 참고하세요.
-- 본 하네스를 연구에 활용한 경우, 2025 RAISE 및 ICMJE 기준에 따라 사용 버전·단계·인간 검증 내역을 명시하고 [`CITATION.cff`](CITATION.cff) 형식으로 인용해 주세요.
+| 필요한 내용 | 문서 |
+|---|---|
+| 문헌고찰, 진료지침 비교, 공개데이터 분석 절차 | [K1 실행 절차](chatgpt-edu-pack/knowledge_files/K1_review_and_cpg_protocols.md) |
+| 여섯 기준의 근거 검토, 네 관점의 검토, AI 사용 기록 | [K2 검토와 기록](chatgpt-edu-pack/knowledge_files/K2_audit_council_and_logging.md) |
+| 주제 프로필과 검토·기록 양식 | [K3 출력 양식](chatgpt-edu-pack/knowledge_files/K3_templates_and_dryrun_example.md) |
+| 처음 보는 연구·임상 용어 | [용어집](docs/glossary.md) |
+| 당뇨병 연구 주제에 양식을 적용한 범위 | [적용 예시 보고서](examples/diabetes-self-management-dryrun/generalization_verification_report.md) |
+| 저장소 인용 양식과 라이선스 | [인용 정보](CITATION.cff) · [MIT 라이선스](LICENSE) |
 
-> **면책 고지**: 본 저장소의 모든 규칙·템플릿·예시는 연구 및 학습 보조 목적이며, 개별 환자의 의학적 진단이나 치료를 대체하지 않습니다.
+연구에 사용한 저장소 버전, AI를 사용한 단계, 원문 확인 방법을 기록하세요. 프로젝트는 연구·학습을 지원하며 개별 환자의 진단이나 치료에는 의료 전문가의 판단이 필요합니다.

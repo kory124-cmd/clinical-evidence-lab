@@ -1,6 +1,7 @@
 cff-version: 1.2.0
-message: "If you use this research harness in your review or study, please cite it as below."
+message: "If you use these materials, please cite the version you used."
 title: "Clinical Evidence Lab: A Two-Tier Evidence-Verification AI Harness for Nursing and Clinical Evidence Synthesis"
+repository-code: "https://github.com/kory124-cmd/clinical-evidence-lab"
 version: 1.0.0
 date-released: 2026-12-29
 license: MIT

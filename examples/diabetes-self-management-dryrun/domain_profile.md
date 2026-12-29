@@ -6,37 +6,38 @@ tags:
 status: dry-run-example
 ---
 
-# [DRY-RUN 예시] 도메인 프로필 — 성인 제2형 당뇨병 자가관리 스마트폰 앱
+# 주제 프로필 적용 예시 — 성인 제2형 당뇨병 자가관리 앱
 
-> **주의**: 본 문서는 `clinical-evidence-lab` 전역 코어가 이명·메니에르병 이외의 임상 주제에서도 **코어 수정 없이** 작동하는지 확인하기 위한 **가상 시험(Dry-Run) 예시**이다. 실제 연구 착수 시 `[원문 대조 필요]` 슬롯은 반드시 1차 원문·DOI로 채운 뒤 사용한다.
+이 문서는 주제 프로필 양식을 보여주는 가상 연구 계획입니다. 연령과 선정 범위는 예시로 정한 연구 기준입니다. 진료지침과 측정도구는 검토 후보이며, 출처와 수치는 실제 연구에 쓰기 전에 확인합니다. 등록과 검색의 진행 상태는 아래에 표시합니다.
 
 ## 1. 연구 개요 및 고찰 유형
 - **연구과제명 (예시)**: 성인 제2형 당뇨병 환자를 위한 스마트폰 앱의 자가관리 지원 기능과 결과 측정에 관한 범위문헌고찰 및 진료지침 정합성 분석
 - **주축 연구 유형 (Track 1)**: `[x] 범위문헌고찰 (JBI + PRISMA-ScR)` + 보완 모듈 `[x] CPG–중재 격차 분석`
 - **Haynes 5S 위치**: `[x] Syntheses` (1차 연구 종합) ↔ `[x] Summaries` (임상진료지침 대조)
-- **사전등록 경로**: `[x] OSF Registries (Generalized Systematic Review Registration)` *(가상 시험 단계: 미등록)*
+- **사전등록 경로**: `[x] OSF Registries (Generalized Systematic Review Registration)` *(등록 상태: 미등록)*
 
 ## 2. 임상 · 감별 경계 및 Red Flags
 - **대상 질환 / 증상 표현형**: 만 18세 이상 성인 제2형 당뇨병(Type 2 Diabetes Mellitus, T2DM)
-- **감별해야 할 이차성 원인 / 응급 Red Flags** *(앱이 대체 불가한 의학적 영역)*:
+- **안전 검토 후보** *(원문 확인 필요)*:
   - 중증 저혈당(의식 저하·발작), 당뇨병성 케톤산증(DKA) / 고삼투압성 고혈당 상태(HHS)
-  - 급성 족부 궤양·감염, 급격한 시력 저하, 임신성 당뇨병 / 제1형 당뇨병(별도 인슐린 집중관리 영역)
+  - 급성 족부 궤양·감염, 급격한 시력 저하
+- **별도 대상 집단**: 임신성 당뇨병, 제1형 당뇨병
 - **주요 동반 증상 및 일상 부담**: 혈당 변동, 식이·운동·복약 순응도 부담, 당뇨병 스트레스(diabetes distress), 합병증 우려
 
 ## 3. 기준 임상진료지침 (Benchmark CPG)
-- **국내 기준 지침**: 대한당뇨병학회(KDA) 당뇨병 진료지침 최신판 (`[원문 대조 필요 — 최신 개정판 DOI/연도 확인]`)
-- **국제 비교 지침**: 미국당뇨병학회(ADA) *Standards of Care in Diabetes* 최신판 (`[원문 대조 필요 — 최신판 DOI 확인]`)
-- **핵심 권고 요약 (GRADE 확실성 vs EtD 권고 강도 분리)**:
-  - 권고 중재 (For): 당뇨병 자기관리 교육·지원(DSMES), 구조화된 혈당 모니터링, 생활습관(식이·신체활동) 및 약물 순응도 지원 *(개별 권고의 GRADE 등급·확실성은 원문 대조 후 기입)*
-  - 비권고 / 안전 주의 (Against): 의학적 처방 없는 인슐린 용량 임의 변경, 근거 부족 민간요법·보충제의 혈당강하제 대체 주장
+- **국내 기준 지침**: 대한당뇨병학회(KDA) 당뇨병 진료지침 `[미확인 — 원문 대조 필요]`
+- **국제 비교 지침**: 미국당뇨병학회(ADA) *Standards of Care in Diabetes* `[미확인 — 원문 대조 필요]`
+- **원문에서 확인할 권고·안전 항목** *(지침명·판본·권고 위치·방향·강도·근거 확실성을 확인한 뒤 기입)*:
+  - 검토할 관리 내용: 당뇨병 자기관리 교육·지원(DSMES), 구조화된 혈당 모니터링, 생활습관(식이·신체활동) 및 약물 순응도 지원 *(개별 권고의 GRADE 등급·확실성은 원문 대조 후 기입)*
+  - 검토할 안전 항목: 의학적 처방 없는 인슐린 용량 임의 변경, 근거 부족 민간요법·보충제의 혈당강하제 대체 주장
 - **현지 의료 맥락 (EtD)**: 연속혈당측정기(CGM)·디지털 중재의 건강보험 급여 범위, 고령 당뇨병 환자의 디지털 리터러시, 일차의료 만성질환관리사업 연계
 
 ## 4. 핵심 결과 측정도구 · MCID · 개념 분리
 - **측정 영역 분리**: `[x] 임상지표(HbA1c, TIR, 저혈당 빈도)` / `[x] 삶·정서(당뇨병 스트레스)` / `[x] 자가관리 수행(식이·운동·혈당측정·복약)` / `[x] 자기효능감` / `[x] 앱 사용량`
 - **대표 검증 도구 및 MCID 기준** *(실제 착수 시 1차 원문 DOI 대조 필수)*:
-  - 임상지표: `HbA1c` (`[원문 대조 필요 — 임상적으로 유의한 감소 기준(예: 0.5% 등) 1차 출처 DOI 확인]`)
-  - 자가관리 수행: `SDSCA` (Summary of Diabetes Self-Care Activities) (`[원문 대조 필요 — DOI]`)
-  - 자기효능감: `DES-SF` (Diabetes Empowerment Scale–Short Form) (`[원문 대조 필요 — DOI]`)
+  - 임상지표: `HbA1c` (`[미확인 — 원문 대조 필요]`)
+  - 자가관리 수행: `SDSCA` (Summary of Diabetes Self-Care Activities) (`[미확인 — 원문 대조 필요]`)
+  - 자기효능감: `DES-SF` (Diabetes Empowerment Scale–Short Form) (`[미확인 — 원문 대조 필요]`)
 
 ## 5. 적용 간호 · 행동 이론틀
 - **이론명**: 만성질환 자가돌봄 중범위 이론 또는 당뇨병 자기관리 교육·지원(DSMES) 프레임워크 (`[최종 선택 후 원문 DOI 기입]`)
@@ -50,5 +51,5 @@ status: dry-run-example
 - **표준 제외 사유 코드**: `E1_POP`, `E2_CONCEPT`, `E3_CONTEXT`, `E4_TYPE`, `E5_LANG`, `E6_DUP_TRIAL`
 
 ## 7. 데이터베이스 목록 및 Known-Item Test 대상
-- **대상 DB**: `PubMed (MeSH)`, `Embase (Emtree)`, `CINAHL (Subject Headings)`, `Cochrane CENTRAL`, `Web of Science`, `RISS`, `KoreaMed`, `PQDT Global`
-- **Known-Item Test 대표 논문 (최소 3편)**: `[실제 착수 시 대표 T2DM 앱 RCT 3편 DOI 선정 후 기입]`
+- **검색 예정 DB**: `PubMed (MeSH)`, `Embase (Emtree)`, `CINAHL (Subject Headings)`, `Cochrane CENTRAL`, `Web of Science`, `RISS`, `KoreaMed`, `PQDT Global`
+- **검색식 점검용 대표 논문 (선정 예정)**: `[실제 착수 시 대표 T2DM 앱 RCT 3편 DOI 선정 후 기입]`
