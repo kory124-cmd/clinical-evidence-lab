@@ -1,0 +1,11 @@
+.DS_Store
+Thumbs.db
+*.env
+*.secret
+*.key
+__pycache__/
+*.pyc
+.venv/
+# Never commit private clinical data, PII, or licensed full-text PDFs
+private_data/
+licensed_pdfs/
