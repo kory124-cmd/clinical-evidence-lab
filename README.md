@@ -25,8 +25,9 @@
 
 1. ChatGPT Edu에서 **새 프로젝트**를 만듭니다.
 2. 복사용 블록을 **프로젝트 지침**에 붙여넣습니다. [프로젝트 설정 가이드](chatgpt-edu-pack/01_project_instructions.md)
-3. `K1`, `K2`, `K3`를 마크다운 파일로 내려받아 프로젝트에 업로드합니다. [업로드할 파일 3개](chatgpt-edu-pack/knowledge_files/)
+3. `K1`, `K2`, `K3`와 검산 스크립트 `validator.py`를 프로젝트에 한 번에 업로드합니다. [3분 원스톱 세팅 가이드](chatgpt-edu-pack/00_quick_setup_guide.md) · [업로드할 파일](chatgpt-edu-pack/knowledge_files/)
 4. 일반 새 채팅과 프로젝트 안의 새 채팅에 같은 시연 문장을 넣고, 두 응답이 효과 주장과 미보고 항목을 어떻게 처리하는지 확인합니다. [비교 방법과 확인 기준](chatgpt-edu-pack/02_before_after_test_prompts.md)
+5. ChatGPT Edu 답변의 DOI·PMID 실존 확인, `[HOLD]` 해제 및 연구자 원문 대조 기록, PRISMA 산술 검산은 **설치 없는 웹 워크벤치**(`docs/index.html` 또는 GitHub Pages)에서 마무리할 수 있습니다.
 
 내 연구에 적용할 때는 “**[연구 주제]의 주제 프로필을 만들어 줘. 확인하지 못한 출처와 수치를 표시해 줘**”라고 요청해 시작할 수 있습니다.
 
@@ -34,6 +35,8 @@
 
 | 확인할 내용 | 문서 |
 |---|---|
+| 3분 원스톱 세팅 절차 · 내장 검산 스크립트 | [세팅 가이드](chatgpt-edu-pack/00_quick_setup_guide.md) · [validator.py](chatgpt-edu-pack/validator.py) |
+| 웹 워크벤치 (DOI·PMID 실존 조회 · `[HOLD]` 대조 보드) | [docs/index.html](docs/index.html) |
 | 문헌고찰, 진료지침 비교, 공개데이터 분석 절차 | [K1 연구 절차](chatgpt-edu-pack/knowledge_files/K1_review_and_cpg_protocols.md) |
 | 근거 검토 기준과 연구 변경·AI 사용 기록 | [K2 검토와 기록](chatgpt-edu-pack/knowledge_files/K2_audit_council_and_logging.md) |
 | 주제 프로필과 보고서 작성 양식 | [K3 문서 양식](chatgpt-edu-pack/knowledge_files/K3_templates_and_dryrun_example.md) |
